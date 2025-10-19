@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Snap & Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+  <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">BHD</div>
+      <div>
+        <h1>Snap & Shop</h1>
+        <div class="sub">Scan a price, auto-add to cart</div>
+      </div>
+      <div style="margin-left:auto" class="chip">Mobile-only</div>
+    </header>
+
+    <section class="grid" style="margin-top:12px">
+      <div class="card">
+        <div class="row wrap" style="justify-content:space-between;gap:8px 10px">
+          <label class="btn-secondary" style="padding:10px 12px;border-radius:12px;display:flex;gap:8px;align-items:center">
+            <input id="fileInput" type="file" accept="image/*" capture="environment" />
+            📸 <span>Take/Upload Photo</span>
+          </label>
+          <button class="btn-secondary" id="openCamera">🎥 Live Camera</button>
+          <button class="btn" id="scanBtn" disabled>🔍 Scan for Price</button>
+        </div>
+
+        <div id="preview" class="video" style="margin-top:10px">
+          <div class="skeleton" style="height:220px;border-radius:16px"></div>
+        </div>
+        <video id="video" class="hidden" playsinline></video>
+        <canvas id="canvas" class="hidden"></canvas>
+
+        <div id="ocrStatus" class="muted" style="margin-top:8px">No image yet.</div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <strong>Cart</strong>
+          <button id="clearCart" class="icon-btn" title="Clear cart">🗑️</button>
+        </div>
+        <div id="cartList" class="grid" style="margin-top:8px"></div>
+        <div class="total"><span>Total</span> <strong id="grand" class="price">0.000</strong></div>
+        <button id="checkout" class="btn" style="margin-top:10px">🧾 Checkout (Demo)</button>
+        <div class="muted" style="margin-top:8px">Tip: edit item name/price by tapping it.</div>
+      </div>
+
+      <div class="card">
+        <details>
+          <summary><strong>How it works</strong></summary>
+          <ul style="margin:8px 0 0 18px; color:#cbd5e1">
+            <li>Use <em>Take/Upload Photo</em> or <em>Live Camera</em> to capture a label/receipt.</li>
+            <li>Tap <em>Scan for Price</em> to run OCR (on-device via Tesseract.js).</li>
+            <li>We auto-detect currency and add to your cart. You can edit values.</li>
+          </ul>
+          <div class="muted" style="margin-top:8px">Works offline after first load if you add a Service Worker. See code comments.</div>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">Added to cart</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
